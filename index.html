@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Breakout Battle DX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-neon"> <!-- 初期テーマ -->
+
+    <div class="main-container">
+        <!-- スタートメニュー -->
+        <div id="startMenu">
+            <h1>AI Breakout Battle DX</h1>
+            <div class="settings">
+                <!-- 難易度設定 -->
+                <div class="setting-group">
+                    <h2>AI LEVEL</h2>
+                    <div class="options">
+                        <button class="option-btn" data-setting="difficulty" data-value="easy">EASY</button>
+                        <button class="option-btn active" data-setting="difficulty" data-value="normal">NORMAL</button>
+                        <button class="option-btn" data-setting="difficulty" data-value="hard">HARD</button>
+                        <button class="option-btn" data-setting="difficulty" data-value="impossible">IMPOSSIBLE</button>
+                        <button class="option-btn" data-setting="difficulty" data-value="hacker">HACKER</button>
+                    </div>
+                </div>
+                <!-- ゲームモード設定 -->
+                <div class="setting-group">
+                    <h2>GAME MODE</h2>
+                    <div class="options">
+                        <button class="option-btn active" data-setting="gameMode" data-value="breakout">BREAKOUT</button>
+                        <button class="option-btn" data-setting="gameMode" data-value="rally">RALLY BATTLE</button>
+                    </div>
+                </div>
+                <!-- テーマ設定 -->
+                <div class="setting-group">
+                    <h2>UI THEME</h2>
+                    <div class="options">
+                        <button class="option-btn active" data-setting="theme" data-value="theme-neon">NEON</button>
+                        <button class="option-btn" data-setting="theme" data-value="theme-retro">RETRO</button>
+                        <button class="option-btn" data-setting="theme" data-value="theme-dark">DARK</button>
+                    </div>
+                </div>
+                <!-- ボール速度設定 -->
+                <div class="setting-group">
+                    <h2>BALL SPEED</h2>
+                    <div class="options">
+                        <button class="option-btn" data-setting="ballSpeed" data-value="slow">SLOW</button>
+                        <button class="option-btn active" data-setting="ballSpeed" data-value="normal">NORMAL</button>
+                        <button class="option-btn" data-setting="ballSpeed" data-value="fast">FAST</button>
+                        <button class="option-btn" data-setting="ballSpeed" data-value="insane">INSANE</button>
+                        <button class="option-btn" data-setting="ballSpeed" data-value="hacker">HACKER</button>
+                    </div>
+                </div>
+                <!-- サウンド設定 -->
+                <div class="setting-group">
+                    <h2>SOUND</h2>
+                    <div class="options">
+                        <button id="soundToggleBtn" class="option-btn active">SOUND ON</button>
+                    </div>
+                </div>
+            </div>
+            <button id="startButton">GAME START</button>
+        </div>
+
+        <!-- ... (info-section と gameContainer の中身は変更なし) ... -->
+        <div id="gameInfo" class="info-section">
+            <h2>遊び方</h2>
+            <p>
+                <strong>BREAKOUT:</strong> 相手側のブロックを全て破壊するか、相手のライフを0にすると勝利です。<br>
+                <strong>RALLY BATTLE:</strong> ブロックはありません。相手のライフを0にすると勝利です。
+            </p>
+            <h2>操作方法</h2>
+            <ul>
+                <li><span>マウス:</span> マウスカーソルに合わせてパドルが移動します。</li>
+                <li><span>キーボード:</span>
+                    <ul>
+                        <li>[A] または [←] キーで左に移動</li>
+                        <li>[D] または [→] キーで右に移動</li>
+                    </ul>
+                </li>
+            </ul>
+            <h2>利用規約</h2>
+            <p class="terms">
+                本ゲームは無料でご利用いただけますが、本ゲームを利用したことによって生じたいかなる損害についても、作成者は一切の責任を負いません。本ゲームのコードの改変、再配布は自己責任で行ってください。
+            </p>
+        </div>
+        <div id="gameContainer" class="hidden">
+            <div class="score-board">
+                <div class="score">
+                    <h2>PLAYER</h2>
+                    <p id="playerScore">0</p>
+                    <p class="lives" id="playerLives">❤❤</p>
+                </div>
+                <div class="score">
+                    <h2>AI</h2>
+                    <p id="aiScore">0</p>
+                    <p class="lives" id="aiLives">❤❤</p>
+                </div>
+            </div>
+            <canvas id="gameCanvas"></canvas>
+            <div id="gameOver" class="hidden">
+                <h2 id="winner"></h2>
+                <button id="restartButton">MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
